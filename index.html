@@ -255,6 +255,10 @@ input[type=range]::-moz-range-thumb { width: 22px; height: 22px; border-radius: 
 .contact { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 96px); align-items: start; }
 .person { margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--line); display: grid; gap: 6px; }
 .person b { font-size: 22px; font-weight: 500; letter-spacing: -.02em; }
+.person-hd { display: flex; gap: 16px; align-items: center; margin-bottom: 10px; }
+.person-hd img { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; flex: none; border: 1px solid var(--line); }
+.person-hd div { display: grid; gap: 4px; }
+.person-hd span { color: var(--mute); font-size: 14px; }
 .person .line { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; font-size: 16px; }
 .copybtn { background: none; border: 1px solid var(--line); color: var(--mute); font: 500 11px/1 var(--sans); letter-spacing: .1em; text-transform: uppercase; padding: 6px 9px; border-radius: 999px; cursor: pointer; }
 .copybtn:hover { border-color: var(--ink); color: var(--ink); }
@@ -746,14 +750,18 @@ footer .logo img { width: 110px; }
         <h2 class="reveal">Let's talk about your <em class="s">next</em> transaction.</h2>
         <p class="lede reveal" style="margin-top:24px">Send the basics of your project. Where it fits, a decision-maker comes back with a term sheet within 48-72 hours.</p>
         <div class="person">
-          <b>Shlomi Weber</b>
-          <span style="color:var(--mute);font-size:14px;margin-bottom:8px">President of the Management Board, Westbridge Finance</span>
+          <div class="person-hd"><img src="assets/shlomi-weber-head.jpg" alt="Shlomi Weber" width="56" height="56" loading="lazy" decoding="async"><div>
+            <b>Shlomi Weber</b>
+            <span>President of the Management Board, Westbridge Finance</span>
+          </div></div>
           <div class="line"><span id="ph">+48 571 270 389</span><button class="copybtn" type="button" data-copy="ph">Copy</button></div>
           <div class="line"><span id="em">shlomi.weber@wb-finance.pl</span><button class="copybtn" type="button" data-copy="em">Copy</button></div>
         </div>
         <div class="person" style="margin-top:28px">
-          <b>Konrad Turzyński</b>
-          <span style="color:var(--mute);font-size:14px;margin-bottom:8px">Member of the Management Board, Westbridge Finance</span>
+          <div class="person-hd"><img src="assets/konrad-turzynski-head.jpg" alt="Konrad Turzyński" width="56" height="56" loading="lazy" decoding="async"><div>
+            <b>Konrad Turzyński</b>
+            <span>Member of the Management Board, Westbridge Finance</span>
+          </div></div>
           <div class="line"><span id="ph2">+48 668 836 892</span><button class="copybtn" type="button" data-copy="ph2">Copy</button></div>
           <div class="line"><span id="em2">konrad.turzynski@wb-finance.pl</span><button class="copybtn" type="button" data-copy="em2">Copy</button></div>
         </div>
