@@ -4,15 +4,15 @@
 // This file is never uploaded into the public folder.
 return [
     // Enquiry form (api/contact.php)
-    'contact_to'        => 'deals@DOMENA.pl',        // inbox(es) that receive enquiries, comma separated
-    'contact_from'      => 'formularz@DOMENA.pl',    // an existing mailbox on this home.pl account
+    'contact_to'        => 'deals@wb-finance.pl',        // inbox(es) that receive enquiries, comma separated
+    'contact_from'      => 'formularz@wb-finance.pl',    // an existing mailbox on this home.pl account
     'contact_from_name' => 'Westbridge Finance',
     'contact_bcc'       => '',                       // optional copy, e.g. for testing
 
     // LinkedIn posts (api/linkedin-*.php), fill in only once the LinkedIn app is ready
     'client_id'     => '',
     'client_secret' => '',
-    'redirect_uri'  => 'https://DOMENA.pl/api/linkedin-auth.php',
+    'redirect_uri'  => 'https://wb-finance.pl/api/linkedin-auth.php',
     'org_id'        => '145195961',
     'api_version'   => '202511',
     'post_count'    => 3,

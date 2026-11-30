@@ -1,2 +1,7 @@
-deploy/dist/
-deploy/*.zip
+# real settings and runtime files on the server, never in the repo
+westbridge-private/config.php
+westbridge-private/*.json
+westbridge-private/*.log
+public/api/li-media/
+*.zip
+.DS_Store
