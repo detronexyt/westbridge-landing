@@ -377,13 +377,11 @@ html[data-theme="dark"] .offer { box-shadow: 0 30px 60px -30px rgba(0,0,0,.6); }
 .pp-wide p { margin: 0; font-size: clamp(16px, 1.5vw, 20px); line-height: 1.6; letter-spacing: -.005em; color: var(--ink); max-width: 62ch; }
 @media (max-width: 900px) { .people { grid-template-columns: 1fr; } }
 @media (max-width: 560px) { .pp { grid-template-columns: 72px 1fr; gap: 18px; } .pp-wide { grid-template-columns: 1fr; gap: 10px; padding: 22px 20px; border-radius: 16px; } .pp-wide p { font-size: 16px; color: var(--mute); } }
-.li-follow { margin: -28px 0 28px; }
+#insights .split-h:has(~ .posts[hidden]) { margin-bottom: 0; }
 .posts[hidden] { display: none; }
-.li-follow:has(+ .posts[hidden]) { margin-bottom: 0; }
 .li-post .cv { background-size: cover; background-position: center; }
 .li-post .cv strong { font-family: var(--sans); font-size: 19px; font-weight: 500; line-height: 1.3; letter-spacing: -.01em; max-width: none; }
 .li-more { display: inline-flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 14px; color: var(--gold-d); }
-@media (max-width: 860px) { .li-follow { margin: -12px 0 24px; } }
 .stages { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; position: relative; }
 .stages::before { content: ""; position: absolute; left: 0; right: 0; top: 7px; height: 1px; background: rgba(255,255,255,.22); }
 .stages > li { position: relative; padding-top: 34px; display: grid; gap: 10px; align-content: start; }
@@ -731,9 +729,8 @@ footer .logo img { width: 110px; }
           <p class="kicker"><b>10</b> Insights</p>
           <h2 class="reveal">Market notes, transactions <em class="s">and financing explained.</em></h2>
         </div>
-        <p class="lede reveal">We publish on LinkedIn twice a week.</p>
+        <div class="li-follow reveal"><a class="btn btn-line" href="https://www.linkedin.com/company/145195961/" target="_blank" rel="noopener">Follow us on LinkedIn <svg class="ar ar-x" aria-hidden="true"><use href="#ar-ext"/></svg></a></div>
       </div>
-      <div class="li-follow reveal"><a class="btn btn-line" href="https://www.linkedin.com/company/145195961/" target="_blank" rel="noopener">Follow us on LinkedIn <svg class="ar ar-x" aria-hidden="true"><use href="#ar-ext"/></svg></a></div>
       <!-- LinkedIn cards hidden on 2026-11-30; remove "hidden" to bring them back (the API fill below runs again) -->
       <div class="posts" id="li-posts" hidden>
         <a class="post reveal" href="https://www.linkedin.com/company/145195961/" target="_blank" rel="noopener">
@@ -947,7 +944,6 @@ footer .logo img { width: 110px; }
     "Insights": "Analizy",
     "Market notes, transactions": "Komentarze rynkowe, transakcje",
     "and financing explained.": "i finansowanie w przystępnej formie.",
-    "We publish on LinkedIn twice a week.": "Publikujemy na LinkedIn dwa razy w tygodniu.",
     "Market intelligence": "Analizy rynku",
     "Where bank lending stops in Polish real estate": "Gdzie kończy się kredyt bankowy w polskich nieruchomościach",
     "Market commentary": "Komentarz rynkowy",
