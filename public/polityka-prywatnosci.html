@@ -2,15 +2,15 @@
 <html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy policy · Westbridge Finance</title>
+<link rel="canonical" href="https://wb-finance.pl/polityka-prywatnosci.html">
 <meta name="description" content="How Westbridge Finance processes personal data and uses cookies.">
 <link rel="preload" href="assets/fonts/InterTight-normal-latin-6c70c7.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/InstrumentSerif-italic-latin-99cc6e.woff2" as="font" type="font/woff2" crossorigin>
 <script>(function(){var l="pl";try{l=localStorage.getItem("wbf-lang-v2")||"pl"}catch(e){}if(location.hash==="#en")l="en";if(l==="pl"){document.documentElement.classList.add("i18n");setTimeout(function(){document.documentElement.classList.remove("i18n")},1500)}})();</script>
 <style>.i18n body{visibility:hidden}</style>
-<script src="assets/consent.js"></script>
+<script src="assets/consent.js?v=4"></script>
 <style>
 @font-face {
 font-family: 'Instrument Serif';
@@ -164,6 +164,12 @@ button:hover .ar-down { transform: translateY(2px); }
 .lang button[aria-pressed="true"] { background: var(--ink); color: var(--on-ink); }
 .nav ul a, .nav .btn { white-space: nowrap; }
 .menu-btn { display: none; }
+.nav-li { display: grid; place-items: center; width: 42px; height: 42px; flex: none; border-radius: 50%; border: 1px solid var(--line); color: var(--ink); transition: border-color .2s, background-color .2s; }
+.nav-li:hover { border-color: currentColor; }
+.nav-li { text-decoration: none; font: 600 15px/1 var(--sans); letter-spacing: -.01em; }
+.nav-li span { transform: translateY(-1px); }
+.mlang { display: none; }
+
 @media (max-width: 1180px) {
 .nav ul { display: none; }
 .menu-btn { display: grid; place-content: center; gap: 6px; width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--line); background: none; cursor: pointer; padding: 0; }
@@ -174,6 +180,9 @@ button:hover .ar-down { transform: translateY(2px); }
 .nav.open ul { display: flex; flex-direction: column; gap: 0; position: absolute; left: 0; right: 0; top: 100%; margin: 0 !important; padding: 8px var(--gr) 24px var(--g); background: var(--paper); border-bottom: 1px solid var(--line); box-shadow: 0 30px 40px -30px rgba(0,0,0,.6); }
 .nav.open ul a { display: block; padding: 16px 0; font-size: 20px; letter-spacing: -.01em; color: var(--ink); border-bottom: 1px solid var(--line); }
 .nav.open ul li:last-child a { border-bottom: 0; }
+.nav-r .lang { display: none; }
+.nav.open .mlang { display: block; padding-top: 20px; }
+.nav.open .mlang .lang button { padding: 10px 14px; font-size: 13px; }
 }
 .nav-cta .nav-mail { display: none; }
 @media (max-width: 440px) { .nav .btn .lbl { display: none; } .nav .btn { padding: 11px; } .nav-cta .ar:not(.nav-mail) { display: none; } .nav-cta .nav-mail { display: block; width: 18px; height: 18px; } .nav-cta:hover .nav-mail { transform: none; } .logo img { width: 104px; } }
@@ -348,10 +357,11 @@ mark.todo { background: #F7E27A; color: #14181B; padding: 0 4px; border-radius: 
       <li><a href="./#mandate">What we finance</a></li>
       <li><a href="./#terms">Financing</a></li>
       <li><a href="./#team">Team</a></li>
-      <li><a href="./#insights">Insights</a></li>
+      <li class="mlang"><div class="lang" role="group" aria-label="Language / Język"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="pl" aria-pressed="false">PL</button></div></li>
     </ul>
     <div class="nav-r">
       <div class="lang" role="group" aria-label="Language / Język"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="pl" aria-pressed="false">PL</button></div>
+      <a class="nav-li" href="https://www.linkedin.com/company/145195961/" target="_blank" rel="noopener" aria-label="Westbridge Finance on LinkedIn"><span aria-hidden="true">in</span></a>
       <a class="btn btn-dark nav-cta" href="./#contact" aria-label="Discuss a transaction"><span class="lbl">Discuss a transaction</span><svg class="ar" aria-hidden="true"><use href="#ar"/></svg><svg class="ar nav-mail" aria-hidden="true"><use href="#mail"/></svg></a>
       <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mnav"><span></span><span></span></button>
     </div>
@@ -374,7 +384,7 @@ mark.todo { background: #F7E27A; color: #14181B; padding: 0 4px; border-radius: 
     <ul>
       <li>Replying to your enquiry and steps taken before entering into an agreement: Art. 6(1)(b) GDPR.</li>
       <li>Correspondence and establishing or defending claims: Art. 6(1)(f) GDPR, our legitimate interest.</li>
-      <li>Analytics and marketing based on cookies, only with your consent: Art. 6(1)(a) GDPR.</li>
+      <li>Analytics based on cookies, only with your consent: Art. 6(1)(a) GDPR.</li>
     </ul>
   </section>
 
@@ -387,9 +397,9 @@ mark.todo { background: #F7E27A; color: #14181B; padding: 0 4px; border-radius: 
     <h2>Who receives the data</h2>
     <p>Your data may be shared with providers that support our website and communication:</p>
     <ul>
-      <li><mark class="todo">[hosting provider]</mark>, website hosting and form handling.</li>
-      <li><mark class="todo">[e-mail provider]</mark>, delivery of messages sent through the form.</li>
-      <li>With your consent: Google (Analytics, Tag Manager, Ads), Microsoft (Clarity), LinkedIn (Insight Tag) and Meta (Pixel), if these tools are active on the site.</li>
+      <li><span>home.pl S.A., ul. Zbożowa 4, 70-653 Szczecin</span>, website hosting and form handling.</li>
+      <li><span>home.pl S.A.</span>, delivery of messages sent through the form.</li>
+      <li>With your consent: Google (Google Analytics 4 and Google Tag Manager).</li>
     </ul>
     <p>Some of these providers may process data outside the European Economic Area. This happens on the basis of a European Commission adequacy decision or standard contractual clauses.</p>
   </section>
@@ -402,8 +412,8 @@ mark.todo { background: #F7E27A; color: #14181B; padding: 0 4px; border-radius: 
 
   <section>
     <h2>Cookies</h2>
-    <p>The site uses cookies needed for it to work, including <code>cc_cookie</code>, which remembers your cookie decision for 6 months. Analytics and marketing cookies are used only after you consent.</p>
-    <p>The site uses Google Consent Mode v2. Until you consent, the analytics and advertising tools listed above do not store cookies.</p>
+    <p>The site uses cookies needed for it to work, including <code>cc_cookie</code>, which remembers your cookie decision for 6 months. Analytics cookies (Google Analytics: _ga, _ga_*, up to 2 years) are used only after you consent.</p>
+    <p>The site uses Google Tag Manager and Google Consent Mode v2. Tag Manager is loaded only after you consent to analytics cookies; until then no Google script is loaded and Google Analytics does not store cookies.</p>
     <p>Posts from our LinkedIn page are fetched by our own server and shown on this site. Your browser does not connect to LinkedIn to display them, and LinkedIn does not set cookies through this site.</p>
     <p>You can change your decision at any time: <a href="#" data-cc="show-preferencesModal">Privacy settings</a>.</p>
   </section>
@@ -428,10 +438,10 @@ mark.todo { background: #F7E27A; color: #14181B; padding: 0 4px; border-radius: 
   var PL = {
     "Westbridge Finance home": "Westbridge Finance - strona główna",
     "Who we are": "Kim jesteśmy",
+    "Westbridge Finance on LinkedIn": "Westbridge Finance na LinkedIn",
     "Financing": "Finansowanie",
     "Team": "Zespół",
     "What we finance": "Co finansujemy",
-    "Insights": "Analizy",
     "Discuss a transaction": "Omów transakcję",
     "Last updated: 30 November 2026": "Ostatnia aktualizacja: 30 listopada 2026 r.",
     "Privacy": "Polityka",
@@ -447,24 +457,22 @@ mark.todo { background: #F7E27A; color: #14181B; padding: 0 4px; border-radius: 
     "We process the data you give us in the enquiry form and in direct correspondence: your name, company, e-mail address, phone number and the details of the project you describe. We use them to reply to your enquiry, assess whether the transaction fits our mandate and hold talks ahead of a possible financing agreement.": "Przetwarzamy dane, które podajesz w formularzu zapytania i w bezpośredniej korespondencji: imię i nazwisko, firmę, adres e-mail, telefon oraz opis projektu. Korzystamy z nich, żeby odpowiedzieć na zapytanie, ocenić, czy transakcja mieści się w naszym mandacie, i prowadzić rozmowy poprzedzające ewentualną umowę finansowania.",
     "Replying to your enquiry and steps taken before entering into an agreement: Art. 6(1)(b) GDPR.": "Odpowiedź na zapytanie i działania przed zawarciem umowy: art. 6 ust. 1 lit. b RODO.",
     "Correspondence and establishing or defending claims: Art. 6(1)(f) GDPR, our legitimate interest.": "Prowadzenie korespondencji oraz ustalenie i obrona roszczeń: art. 6 ust. 1 lit. f RODO, nasz prawnie uzasadniony interes.",
-    "Analytics and marketing based on cookies, only with your consent: Art. 6(1)(a) GDPR.": "Analityka i marketing oparte na cookies, wyłącznie za Twoją zgodą: art. 6 ust. 1 lit. a RODO.",
+    "Analytics based on cookies, only with your consent: Art. 6(1)(a) GDPR.": "Analityka oparta na cookies, wyłącznie za Twoją zgodą: art. 6 ust. 1 lit. a RODO.",
     "How long we keep the data": "Jak długo przechowujemy dane",
     "We keep enquiry data for as long as needed to handle the matter and then until any claims become time-barred. If we enter into an agreement, its documents are kept for the period required by law, including tax and anti-money-laundering rules. Data processed on the basis of consent is kept until you withdraw it.": "Dane z zapytań przechowujemy przez czas potrzebny do obsługi sprawy, a następnie do upływu terminu przedawnienia ewentualnych roszczeń. Jeśli dojdzie do zawarcia umowy, jej dokumenty przechowujemy przez okres wymagany przepisami, w tym podatkowymi i dotyczącymi przeciwdziałania praniu pieniędzy. Dane przetwarzane na podstawie zgody przechowujemy do czasu jej wycofania.",
     "Who receives the data": "Komu przekazujemy dane",
     "Your data may be shared with providers that support our website and communication:": "Dane mogą trafić do dostawców, którzy obsługują naszą stronę i komunikację:",
-    "[hosting provider]": "[dostawca hostingu]",
     ", website hosting and form handling.": ", hosting strony i obsługa formularzy.",
-    "[e-mail provider]": "[dostawca poczty]",
     ", delivery of messages sent through the form.": ", wysyłka wiadomości z formularza.",
-    "With your consent: Google (Analytics, Tag Manager, Ads), Microsoft (Clarity), LinkedIn (Insight Tag) and Meta (Pixel), if these tools are active on the site.": "Za Twoją zgodą: Google (Analytics, Tag Manager, Ads), Microsoft (Clarity), LinkedIn (Insight Tag) i Meta (Pixel), jeśli te narzędzia są na stronie uruchomione.",
+    "With your consent: Google (Google Analytics 4 and Google Tag Manager).": "Za Twoją zgodą: Google (Google Analytics 4 i Google Tag Manager).",
     "Some of these providers may process data outside the European Economic Area. This happens on the basis of a European Commission adequacy decision or standard contractual clauses.": "Część tych podmiotów może przetwarzać dane poza Europejskim Obszarem Gospodarczym. Odbywa się to na podstawie decyzji Komisji Europejskiej stwierdzającej odpowiedni stopień ochrony lub standardowych klauzul umownych.",
     "Your rights": "Twoje prawa",
     "You have the right to access your data, to have it corrected, deleted or its processing restricted, to data portability and to object. You can withdraw your consent at any time, which does not affect the lawfulness of processing before the withdrawal. You may also lodge a complaint with the President of the Personal Data Protection Office (UODO).": "Masz prawo dostępu do danych, ich sprostowania, usunięcia, ograniczenia przetwarzania i przenoszenia oraz prawo sprzeciwu. Zgodę możesz wycofać w każdej chwili, co nie wpływa na zgodność z prawem wcześniejszego przetwarzania. Możesz też złożyć skargę do Prezesa Urzędu Ochrony Danych Osobowych.",
     "Providing data is voluntary, but without an e-mail address or phone number we cannot reply to your enquiry. We do not make decisions about you based solely on automated processing.": "Podanie danych jest dobrowolne, ale bez adresu e-mail lub telefonu nie odpowiemy na zapytanie. Nie podejmujemy wobec Ciebie decyzji w sposób wyłącznie zautomatyzowany.",
     "Cookies": "Pliki cookies",
     "The site uses cookies needed for it to work, including": "Strona używa cookies niezbędnych do działania, w tym",
-    ", which remembers your cookie decision for 6 months. Analytics and marketing cookies are used only after you consent.": ", które przez 6 miesięcy zapamiętuje Twoją decyzję. Cookies analityczne i marketingowe są używane wyłącznie po wyrażeniu zgody.",
-    "The site uses Google Consent Mode v2. Until you consent, the analytics and advertising tools listed above do not store cookies.": "Strona korzysta z Google Consent Mode v2. Dopóki nie wyrazisz zgody, wymienione wyżej narzędzia analityczne i reklamowe nie zapisują cookies.",
+    ", which remembers your cookie decision for 6 months. Analytics cookies (Google Analytics: _ga, _ga_*, up to 2 years) are used only after you consent.": ", które przez 6 miesięcy zapamiętuje Twoją decyzję. Cookies analityczne (Google Analytics: _ga, _ga_*, do 2 lat) są używane wyłącznie po wyrażeniu zgody.",
+    "The site uses Google Tag Manager and Google Consent Mode v2. Tag Manager is loaded only after you consent to analytics cookies; until then no Google script is loaded and Google Analytics does not store cookies.": "Strona korzysta z Google Tag Manager i Google Consent Mode v2. Tag Manager ładuje się dopiero po wyrażeniu zgody na cookies analityczne; do tego czasu żaden skrypt Google nie jest wczytywany, a Google Analytics nie zapisuje cookies.",
     "Posts from our LinkedIn page are fetched by our own server and shown on this site. Your browser does not connect to LinkedIn to display them, and LinkedIn does not set cookies through this site.": "Posty z naszego profilu na LinkedIn pobiera nasz serwer i wyświetla je na tej stronie. Twoja przeglądarka nie łączy się przy tym z LinkedIn, a LinkedIn nie zapisuje przez tę stronę plików cookies.",
     "You can change your decision at any time:": "Decyzję zmienisz w każdej chwili:",
     "Privacy settings": "Ustawienia prywatności",

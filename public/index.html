@@ -2,16 +2,21 @@
 <html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Westbridge Finance</title>
+<link rel="canonical" href="https://wb-finance.pl/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Westbridge Finance">
+<meta property="og:title" content="Westbridge Finance">
+<meta property="og:url" content="https://wb-finance.pl/">
+<meta property="og:locale" content="pl_PL">
 <meta name="description" content="Westbridge Finance: seniorskie, zabezpieczone finansowanie nieruchomości w Polsce od 15 do 120 mln zł, z pierwszą wypłatą w około 30 dni.">
 <meta name="theme-color" content="#1E2327">
 <link rel="preload" href="assets/fonts/InterTight-normal-latin-6c70c7.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/InstrumentSerif-italic-latin-99cc6e.woff2" as="font" type="font/woff2" crossorigin>
 <script>(function(){var l="pl";try{l=localStorage.getItem("wbf-lang-v2")||"pl"}catch(e){}if(location.hash==="#en")l="en";if(l==="pl"){document.documentElement.classList.add("i18n");setTimeout(function(){document.documentElement.classList.remove("i18n")},1500)}})();</script>
 <style>.i18n body{visibility:hidden}</style>
-<script src="assets/consent.js"></script>
+<script src="assets/consent.js?v=4"></script>
 <style>
 @font-face {
 font-family: 'Instrument Serif';
@@ -165,6 +170,12 @@ button:hover .ar-down { transform: translateY(2px); }
 .lang button[aria-pressed="true"] { background: var(--ink); color: var(--on-ink); }
 .nav ul a, .nav .btn { white-space: nowrap; }
 .menu-btn { display: none; }
+.nav-li { display: grid; place-items: center; width: 42px; height: 42px; flex: none; border-radius: 50%; border: 1px solid var(--line); color: var(--ink); transition: border-color .2s, background-color .2s; }
+.nav-li:hover { border-color: currentColor; }
+.nav-li { text-decoration: none; font: 600 15px/1 var(--sans); letter-spacing: -.01em; }
+.nav-li span { transform: translateY(-1px); }
+.mlang { display: none; }
+
 @media (max-width: 1180px) {
 .nav ul { display: none; }
 .menu-btn { display: grid; place-content: center; gap: 6px; width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--line); background: none; cursor: pointer; padding: 0; }
@@ -175,6 +186,9 @@ button:hover .ar-down { transform: translateY(2px); }
 .nav.open ul { display: flex; flex-direction: column; gap: 0; position: absolute; left: 0; right: 0; top: 100%; margin: 0 !important; padding: 8px var(--gr) 24px var(--g); background: var(--paper); border-bottom: 1px solid var(--line); box-shadow: 0 30px 40px -30px rgba(0,0,0,.6); }
 .nav.open ul a { display: block; padding: 16px 0; font-size: 20px; letter-spacing: -.01em; color: var(--ink); border-bottom: 1px solid var(--line); }
 .nav.open ul li:last-child a { border-bottom: 0; }
+.nav-r .lang { display: none; }
+.nav.open .mlang { display: block; padding-top: 20px; }
+.nav.open .mlang .lang button { padding: 10px 14px; font-size: 13px; }
 }
 .nav-cta .nav-mail { display: none; }
 @media (max-width: 440px) { .nav .btn .lbl { display: none; } .nav .btn { padding: 11px; } .nav-cta .ar:not(.nav-mail) { display: none; } .nav-cta .nav-mail { display: block; width: 18px; height: 18px; } .nav-cta:hover .nav-mail { transform: none; } .logo img { width: 104px; } }
@@ -270,6 +284,8 @@ input:not([type=range]), textarea { font: 400 16px/1.4 var(--sans); color: var(-
 textarea { min-height: 110px; resize: vertical; }
 input:focus, textarea:focus { outline: none; border-color: var(--ink); background: var(--white); }
 form .btn { justify-self: start; }
+form .btn[disabled] { opacity: .6; cursor: progress; }
+.hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
 .form-ok { margin: 0; font-size: 14px; background: var(--stone); border-left: 3px solid var(--gold); padding: 12px 14px; border-radius: 4px; }
 .fine { font-size: 12px; color: var(--mute-2); margin: 0; }
 @media (max-width: 860px) { .contact { grid-template-columns: 1fr; } }
@@ -370,11 +386,12 @@ html[data-theme="dark"] .offer { box-shadow: 0 30px 60px -30px rgba(0,0,0,.6); }
 .pp-wide p { margin: 0; font-size: clamp(16px, 1.5vw, 20px); line-height: 1.6; letter-spacing: -.005em; color: var(--ink); max-width: 62ch; }
 @media (max-width: 900px) { .people { grid-template-columns: 1fr; } }
 @media (max-width: 560px) { .pp { grid-template-columns: 72px 1fr; gap: 18px; } .pp-wide { grid-template-columns: 1fr; gap: 10px; padding: 22px 20px; border-radius: 16px; } .pp-wide p { font-size: 16px; color: var(--mute); } }
-.li-follow { margin: -28px 0 28px; }
+#insights[hidden] { display: none; }
+#insights .split-h:has(~ .posts[hidden]) { margin-bottom: 0; }
+.posts[hidden] { display: none; }
 .li-post .cv { background-size: cover; background-position: center; }
 .li-post .cv strong { font-family: var(--sans); font-size: 19px; font-weight: 500; line-height: 1.3; letter-spacing: -.01em; max-width: none; }
 .li-more { display: inline-flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 14px; color: var(--gold-d); }
-@media (max-width: 860px) { .li-follow { margin: -12px 0 24px; } }
 .stages { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; position: relative; }
 .stages::before { content: ""; position: absolute; left: 0; right: 0; top: 7px; height: 1px; background: rgba(255,255,255,.22); }
 .stages > li { position: relative; padding-top: 34px; display: grid; gap: 10px; align-content: start; }
@@ -428,10 +445,11 @@ footer .logo img { width: 110px; }
       <li><a href="#mandate">What we finance</a></li>
       <li><a href="#terms">Financing</a></li>
       <li><a href="#team">Team</a></li>
-      <li><a href="#insights">Insights</a></li>
+      <li class="mlang"><div class="lang" role="group" aria-label="Language / Język"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="pl" aria-pressed="false">PL</button></div></li>
     </ul>
     <div class="nav-r">
       <div class="lang" role="group" aria-label="Language / Język"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="pl" aria-pressed="false">PL</button></div>
+      <a class="nav-li" href="https://www.linkedin.com/company/145195961/" target="_blank" rel="noopener" aria-label="Westbridge Finance on LinkedIn"><span aria-hidden="true">in</span></a>
       <a class="btn btn-dark nav-cta" href="#contact" aria-label="Discuss a transaction"><span class="lbl">Discuss a transaction</span><svg class="ar" aria-hidden="true"><use href="#ar"/></svg><svg class="ar nav-mail" aria-hidden="true"><use href="#mail"/></svg></a>
       <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mnav"><span></span><span></span></button>
     </div>
@@ -715,17 +733,18 @@ footer .logo img { width: 110px; }
   </section>
 
   <!-- INSIGHTS -->
-  <section class="pad lt" id="insights">
+  <!-- LinkedIn section hidden on 2026-11-30: remove "hidden" here (and set Contact back to 11) to show it again -->
+  <section class="pad lt" id="insights" hidden>
     <div class="wrap">
       <div class="split-h">
         <div>
           <p class="kicker"><b>10</b> Insights</p>
           <h2 class="reveal">Market notes, transactions <em class="s">and financing explained.</em></h2>
         </div>
-        <p class="lede reveal">What we publish on LinkedIn twice a week, collected in one place.</p>
+        <div class="li-follow reveal"><a class="btn btn-line" href="https://www.linkedin.com/company/145195961/" target="_blank" rel="noopener">Follow us on LinkedIn <svg class="ar ar-x" aria-hidden="true"><use href="#ar-ext"/></svg></a></div>
       </div>
-      <div class="li-follow reveal"><a class="btn btn-line" href="https://www.linkedin.com/company/145195961/" target="_blank" rel="noopener">Follow us on LinkedIn <svg class="ar ar-x" aria-hidden="true"><use href="#ar-ext"/></svg></a></div>
-      <div class="posts" id="li-posts">
+      <!-- LinkedIn cards hidden on 2026-11-30; remove "hidden" to bring them back (the API fill below runs again) -->
+      <div class="posts" id="li-posts" hidden>
         <a class="post reveal" href="https://www.linkedin.com/company/145195961/" target="_blank" rel="noopener">
           <div class="cv"><small>Market intelligence</small><strong>Where bank lending stops in Polish real estate</strong></div>
           <div class="md"><b>Market commentary</b><span>Carousel · Why land and early-stage assets sit outside bank appetite in 2026.</span></div>
@@ -746,7 +765,7 @@ footer .logo img { width: 110px; }
   <section class="pad" id="contact" style="padding-bottom:clamp(56px, 6vw, 88px)">
     <div class="wrap contact">
       <div>
-        <p class="kicker"><b>11</b> Contact</p>
+        <p class="kicker"><b>10</b> Contact</p>
         <h2 class="reveal">Let's talk about your <em class="s">next</em> transaction.</h2>
         <p class="lede reveal" style="margin-top:24px">Send the basics of your project. Where it fits, a decision-maker comes back with a term sheet within 48-72 hours.</p>
         <div class="person">
@@ -766,7 +785,9 @@ footer .logo img { width: 110px; }
           <div class="line"><span id="em2">konrad.turzynski@wb-finance.pl</span><button class="copybtn" type="button" data-copy="em2">Copy</button></div>
         </div>
       </div>
-      <form id="dealform" novalidate>
+      <form id="dealform" action="api/contact.php" method="post" novalidate>
+        <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+        <input type="hidden" name="t" id="f-t">
         <div class="f2">
           <label for="f-name">Name<input id="f-name" name="name" autocomplete="name" required></label>
           <label for="f-company">Company<input id="f-company" name="company" autocomplete="organization"></label>
@@ -779,7 +800,6 @@ footer .logo img { width: 110px; }
         <button class="btn btn-dark" type="submit">Send enquiry <svg class="ar" aria-hidden="true"><use href="#ar"/></svg></button>
         <p class="form-ok" id="form-ok" hidden></p>
         <p class="fine">We use your details only to reply to this enquiry. See our <a href="polityka-prywatnosci.html" style="text-decoration:underline">privacy policy</a>.</p>
-        <p class="fine">Prototype form. In the live site it routes to the Westbridge deal inbox.</p>
       </form>
     </div>
   </section>
@@ -897,6 +917,7 @@ footer .logo img { width: 110px; }
     "Up to 65%": "Do 65%",
     "6-48 mo": "6-48 mies.",
     "Who we are": "Kim jesteśmy",
+    "Westbridge Finance on LinkedIn": "Westbridge Finance na LinkedIn",
     "Westbridge Finance is a specialist private credit platform providing senior secured financing across a broad range of real estate asset classes and investment stages throughout Poland.": "Westbridge Finance to wyspecjalizowana platforma private credit, która udziela seniorskiego, zabezpieczonego finansowania dla szerokiego spektrum klas aktywów nieruchomościowych i etapów inwestycji w całej Polsce.",
     "Senior secured": "Seniorskie zabezpieczenie",
     "Direct access": "Bezpośredni kontakt",
@@ -936,7 +957,6 @@ footer .logo img { width: 110px; }
     "Insights": "Analizy",
     "Market notes, transactions": "Komentarze rynkowe, transakcje",
     "and financing explained.": "i finansowanie w przystępnej formie.",
-    "What we publish on LinkedIn twice a week, collected in one place.": "To, co publikujemy na LinkedIn dwa razy w tygodniu, zebrane w jednym miejscu.",
     "Market intelligence": "Analizy rynku",
     "Where bank lending stops in Polish real estate": "Gdzie kończy się kredyt bankowy w polskich nieruchomościach",
     "Market commentary": "Komentarz rynkowy",
@@ -1024,7 +1044,6 @@ footer .logo img { width: 110px; }
     "About the project": "O projekcie",
     "Asset, location, stage, amount, timeline": "Aktywo, lokalizacja, etap, kwota, harmonogram",
     "Send enquiry": "Wyślij zapytanie",
-    "Prototype form. In the live site it routes to the Westbridge deal inbox.": "Formularz poglądowy. Na docelowej stronie trafi do skrzynki zespołu transakcyjnego Westbridge.",
     "© 2026 Westbridge Finance": "© 2026 Westbridge Finance",
     "Looks like a fit.": "Wygląda na to, że pasuje.",
     "Close, worth a call.": "Blisko, warto porozmawiać.",
@@ -1051,7 +1070,7 @@ footer .logo img { width: 110px; }
   // (e.g. on the preview host) the section keeps the cards above.
   (function () {
     var box = document.getElementById("li-posts");
-    if (!box || !window.fetch) return;
+    if (!box || box.hidden || !window.fetch) return;
     fetch("api/linkedin-posts.php", { headers: { Accept: "application/json" } })
       .then(function (r) { return r.ok && /json/.test(r.headers.get("content-type") || "") ? r.json() : null; })
       .then(function (d) {
@@ -1114,12 +1133,32 @@ footer .logo img { width: 110px; }
 
   // Form
   var form = document.getElementById("dealform"), ok = document.getElementById("form-ok");
+  var tField = document.getElementById("f-t"), sendBtn = form.querySelector('button[type="submit"]');
+  tField.value = Date.now();
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     var pl = WB.lang() === "pl", name = form.elements.name.value.trim(), email = form.elements.email.value.trim();
-    if (!name || !/^\S+@\S+\.\S+$/.test(email)) { ok.textContent = pl ? "Podaj imię i poprawny adres e-mail, żebyśmy mogli odpowiedzieć." : "Add your name and a valid email address so we can reply."; ok.hidden = false; return; }
-    ok.textContent = pl ? "Dziękujemy, " + name.split(" ")[0] + ". Zapytanie jest gotowe. Na docelowej stronie trafi prosto do naszego zespołu transakcyjnego." : "Thank you, " + name.split(" ")[0] + ". Your enquiry is ready. In the live site it goes straight to our deal team.";
-    ok.hidden = false;
+    function say(msg) { ok.textContent = msg; ok.hidden = false; }
+    if (!name || !/^\S+@\S+\.\S+$/.test(email)) { say(pl ? "Podaj imię i poprawny adres e-mail, żebyśmy mogli odpowiedzieć." : "Add your name and a valid email address so we can reply."); return; }
+    var fail = pl ? "Nie udało się wysłać zapytania. Spróbuj ponownie za chwilę albo napisz do nas na adres podany obok." : "We could not send your enquiry. Please try again shortly or email us at the address shown alongside.";
+    if (!window.fetch || !window.FormData) { form.submit(); return; }
+    var data = new FormData(form); data.append("lang", pl ? "pl" : "en");
+    sendBtn.disabled = true;
+    say(pl ? "Wysyłamy..." : "Sending...");
+    fetch(form.action, { method: "POST", body: data, headers: { Accept: "application/json" } })
+      .then(function (r) { return r.json().catch(function () { return { ok: false }; }).then(function (d) { d.status = r.status; return d; }); })
+      .then(function (d) {
+        if (d.ok) {
+          say(pl ? "Dziękujemy, " + name.split(" ")[0] + ". Zapytanie trafiło do naszego zespołu transakcyjnego. Odezwiemy się wkrótce." : "Thank you, " + name.split(" ")[0] + ". Your enquiry has reached our deal team. We will be in touch shortly.");
+          form.reset(); tField.value = Date.now();
+        } else if (d.status === 429) {
+          say(pl ? "Wysłano już kilka zapytań z tego adresu. Spróbuj ponownie za godzinę albo napisz do nas bezpośrednio." : "Several enquiries were already sent from this address. Please try again in an hour or email us directly.");
+        } else if (d.error === "invalid") {
+          say(pl ? "Podaj imię i poprawny adres e-mail, żebyśmy mogli odpowiedzieć." : "Add your name and a valid email address so we can reply.");
+        } else say(fail);
+      })
+      .catch(function () { say(fail); })
+      .then(function () { sendBtn.disabled = false; });
   });
 
   WB.init(PL, { lang: "pl" });
