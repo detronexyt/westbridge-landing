@@ -270,6 +270,8 @@ input:not([type=range]), textarea { font: 400 16px/1.4 var(--sans); color: var(-
 textarea { min-height: 110px; resize: vertical; }
 input:focus, textarea:focus { outline: none; border-color: var(--ink); background: var(--white); }
 form .btn { justify-self: start; }
+form .btn[disabled] { opacity: .6; cursor: progress; }
+.hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
 .form-ok { margin: 0; font-size: 14px; background: var(--stone); border-left: 3px solid var(--gold); padding: 12px 14px; border-radius: 4px; }
 .fine { font-size: 12px; color: var(--mute-2); margin: 0; }
 @media (max-width: 860px) { .contact { grid-template-columns: 1fr; } }
@@ -766,7 +768,9 @@ footer .logo img { width: 110px; }
           <div class="line"><span id="em2">konrad.turzynski@wb-finance.pl</span><button class="copybtn" type="button" data-copy="em2">Copy</button></div>
         </div>
       </div>
-      <form id="dealform" novalidate>
+      <form id="dealform" action="api/contact.php" method="post" novalidate>
+        <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+        <input type="hidden" name="t" id="f-t">
         <div class="f2">
           <label for="f-name">Name<input id="f-name" name="name" autocomplete="name" required></label>
           <label for="f-company">Company<input id="f-company" name="company" autocomplete="organization"></label>
@@ -779,7 +783,6 @@ footer .logo img { width: 110px; }
         <button class="btn btn-dark" type="submit">Send enquiry <svg class="ar" aria-hidden="true"><use href="#ar"/></svg></button>
         <p class="form-ok" id="form-ok" hidden></p>
         <p class="fine">We use your details only to reply to this enquiry. See our <a href="polityka-prywatnosci.html" style="text-decoration:underline">privacy policy</a>.</p>
-        <p class="fine">Prototype form. In the live site it routes to the Westbridge deal inbox.</p>
       </form>
     </div>
   </section>
@@ -1024,7 +1027,6 @@ footer .logo img { width: 110px; }
     "About the project": "O projekcie",
     "Asset, location, stage, amount, timeline": "Aktywo, lokalizacja, etap, kwota, harmonogram",
     "Send enquiry": "Wyślij zapytanie",
-    "Prototype form. In the live site it routes to the Westbridge deal inbox.": "Formularz poglądowy. Na docelowej stronie trafi do skrzynki zespołu transakcyjnego Westbridge.",
     "© 2026 Westbridge Finance": "© 2026 Westbridge Finance",
     "Looks like a fit.": "Wygląda na to, że pasuje.",
     "Close, worth a call.": "Blisko, warto porozmawiać.",
@@ -1114,12 +1116,32 @@ footer .logo img { width: 110px; }
 
   // Form
   var form = document.getElementById("dealform"), ok = document.getElementById("form-ok");
+  var tField = document.getElementById("f-t"), sendBtn = form.querySelector('button[type="submit"]');
+  tField.value = Date.now();
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     var pl = WB.lang() === "pl", name = form.elements.name.value.trim(), email = form.elements.email.value.trim();
-    if (!name || !/^\S+@\S+\.\S+$/.test(email)) { ok.textContent = pl ? "Podaj imię i poprawny adres e-mail, żebyśmy mogli odpowiedzieć." : "Add your name and a valid email address so we can reply."; ok.hidden = false; return; }
-    ok.textContent = pl ? "Dziękujemy, " + name.split(" ")[0] + ". Zapytanie jest gotowe. Na docelowej stronie trafi prosto do naszego zespołu transakcyjnego." : "Thank you, " + name.split(" ")[0] + ". Your enquiry is ready. In the live site it goes straight to our deal team.";
-    ok.hidden = false;
+    function say(msg) { ok.textContent = msg; ok.hidden = false; }
+    if (!name || !/^\S+@\S+\.\S+$/.test(email)) { say(pl ? "Podaj imię i poprawny adres e-mail, żebyśmy mogli odpowiedzieć." : "Add your name and a valid email address so we can reply."); return; }
+    var fail = pl ? "Nie udało się wysłać zapytania. Spróbuj ponownie za chwilę albo napisz do nas na adres podany obok." : "We could not send your enquiry. Please try again shortly or email us at the address shown alongside.";
+    if (!window.fetch || !window.FormData) { form.submit(); return; }
+    var data = new FormData(form); data.append("lang", pl ? "pl" : "en");
+    sendBtn.disabled = true;
+    say(pl ? "Wysyłamy..." : "Sending...");
+    fetch(form.action, { method: "POST", body: data, headers: { Accept: "application/json" } })
+      .then(function (r) { return r.json().catch(function () { return { ok: false }; }).then(function (d) { d.status = r.status; return d; }); })
+      .then(function (d) {
+        if (d.ok) {
+          say(pl ? "Dziękujemy, " + name.split(" ")[0] + ". Zapytanie trafiło do naszego zespołu transakcyjnego. Odezwiemy się wkrótce." : "Thank you, " + name.split(" ")[0] + ". Your enquiry has reached our deal team. We will be in touch shortly.");
+          form.reset(); tField.value = Date.now();
+        } else if (d.status === 429) {
+          say(pl ? "Wysłano już kilka zapytań z tego adresu. Spróbuj ponownie za godzinę albo napisz do nas bezpośrednio." : "Several enquiries were already sent from this address. Please try again in an hour or email us directly.");
+        } else if (d.error === "invalid") {
+          say(pl ? "Podaj imię i poprawny adres e-mail, żebyśmy mogli odpowiedzieć." : "Add your name and a valid email address so we can reply.");
+        } else say(fail);
+      })
+      .catch(function () { say(fail); })
+      .then(function () { sendBtn.disabled = false; });
   });
 
   WB.init(PL, { lang: "pl" });
