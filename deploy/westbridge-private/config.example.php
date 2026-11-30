@@ -4,7 +4,7 @@
 // This file is never uploaded into the public folder.
 return [
     // Enquiry form (api/contact.php)
-    'contact_to'        => 'deals@DOMENA.pl',        // inbox that receives enquiries
+    'contact_to'        => 'deals@DOMENA.pl',        // inbox(es) that receive enquiries, comma separated
     'contact_from'      => 'formularz@DOMENA.pl',    // an existing mailbox on this home.pl account
     'contact_from_name' => 'Westbridge Finance',
     'contact_bcc'       => '',                       // optional copy, e.g. for testing

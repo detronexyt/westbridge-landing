@@ -6,7 +6,8 @@ if (basename($_SERVER['SCRIPT_FILENAME'] ?? '') === basename(__FILE__)) { http_r
 function li_private_dir(): string {
     $env = getenv('WBF_PRIVATE_DIR');
     if ($env) return rtrim($env, '/');
-    return dirname(__DIR__, 2) . '/westbridge-private';
+    $outside = dirname(__DIR__, 2) . '/westbridge-private';
+    return is_dir($outside) ? $outside : dirname(__DIR__) . '/westbridge-private';
 }
 
 function li_config(): array {

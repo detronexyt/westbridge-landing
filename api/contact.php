@@ -19,13 +19,18 @@ function out(int $code, array $body): void {
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') out(405, ['ok' => false, 'error' => 'method']);
 
 // Private folder: same rule as the LinkedIn integration
+// Outside the web root if possible, otherwise inside it (blocked by .htaccess)
 $priv = getenv('WBF_PRIVATE_DIR') ? rtrim(getenv('WBF_PRIVATE_DIR'), '/') : dirname(__DIR__, 2) . '/westbridge-private';
+if (!getenv('WBF_PRIVATE_DIR') && !is_dir($priv)) $priv = dirname(__DIR__) . '/westbridge-private';
 $cfgFile = $priv . '/config.php';
 if (!is_file($cfgFile)) { error_log('[contact] missing ' . $cfgFile); out(500, ['ok' => false, 'error' => 'config']); }
 $cfg = require $cfgFile;
-$to   = (string) ($cfg['contact_to'] ?? '');
+// contact_to: one address or several separated by commas
+$toList = array_values(array_filter(array_map('trim', explode(',', (string) ($cfg['contact_to'] ?? '')))));
+$to   = implode(', ', $toList);
 $from = (string) ($cfg['contact_from'] ?? '');
-if (!filter_var($to, FILTER_VALIDATE_EMAIL) || !filter_var($from, FILTER_VALIDATE_EMAIL)) {
+$toOk = $toList && count(array_filter($toList, fn($a) => filter_var($a, FILTER_VALIDATE_EMAIL))) === count($toList);
+if (!$toOk || !filter_var($from, FILTER_VALIDATE_EMAIL)) {
     error_log('[contact] contact_to / contact_from not set'); out(500, ['ok' => false, 'error' => 'config']);
 }
 

@@ -9,10 +9,7 @@ Powstaje `deploy/westbridge-homepl.zip` z dwoma folderami:
 - `public/` wgrywamy do folderu domeny na serwerze (w home.pl zwykle `/public_html` albo folder nazwany jak domena, ustawiony w panelu w zakładce Strony WWW / Domeny).
 - `westbridge-private/` wgrywamy **o jeden poziom wyżej** niż folder domeny (obok niego, nie do środka). Tam `config.example.php` zmieniamy na `config.php` i wpisujemy adresy formularza.
 
-Jeśli home.pl nie pozwala na folder poza katalogiem domeny, można wgrać `westbridge-private/` do środka (ma własny `.htaccess` z `Require all denied`) i dopisać w głównym `.htaccess`:
-```
-SetEnv WBF_PRIVATE_DIR /pełna/ścieżka/do/westbridge-private
-```
+Jeśli konto FTP nie pozwala wyjść ponad folder strony, wgrywamy `westbridge-private/` do środka folderu strony. Skrypty same go tam znajdą, a `.htaccess` blokuje do niego dostęp z przeglądarki.
 
 ## Kroki w panelu home.pl
 1. Podpiąć domenę pod serwer i wskazać folder strony.
