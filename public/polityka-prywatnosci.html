@@ -164,6 +164,10 @@ button:hover .ar-down { transform: translateY(2px); }
 .lang button[aria-pressed="true"] { background: var(--ink); color: var(--on-ink); }
 .nav ul a, .nav .btn { white-space: nowrap; }
 .menu-btn { display: none; }
+.nav-li { display: grid; place-items: center; width: 42px; height: 42px; flex: none; border-radius: 50%; border: 1px solid var(--line); color: var(--ink); transition: border-color .2s, background-color .2s; }
+.nav-li:hover { border-color: currentColor; }
+.nav-li svg { width: 16px; height: 16px; fill: currentColor; }
+
 @media (max-width: 1180px) {
 .nav ul { display: none; }
 .menu-btn { display: grid; place-content: center; gap: 6px; width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--line); background: none; cursor: pointer; padding: 0; }
@@ -338,7 +342,7 @@ mark.todo { background: #F7E27A; color: #14181B; padding: 0 4px; border-radius: 
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ar" viewBox="0 0 16 16"><path d="M2.5 8h11M9.5 4l4 4-4 4"/></symbol><symbol id="ar-ext" viewBox="0 0 16 16"><path d="M4.5 11.5l7-7M6 4.5h5.5V10"/></symbol><symbol id="mail" viewBox="0 0 16 16"><rect x="1.75" y="3.25" width="12.5" height="9.5" rx="1.5"/><path d="M2.5 4.25 8 8.5l5.5-4.25"/></symbol><symbol id="ar-down" viewBox="0 0 16 16"><path d="M8 2.5v11M4 9.5l4 4 4-4"/></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ar" viewBox="0 0 16 16"><path d="M2.5 8h11M9.5 4l4 4-4 4"/></symbol><symbol id="ar-ext" viewBox="0 0 16 16"><path d="M4.5 11.5l7-7M6 4.5h5.5V10"/></symbol><symbol id="mail" viewBox="0 0 16 16"><rect x="1.75" y="3.25" width="12.5" height="9.5" rx="1.5"/><path d="M2.5 4.25 8 8.5l5.5-4.25"/></symbol><symbol id="li" viewBox="0 0 16 16"><path d="M3.6 1.5A2.1 2.1 0 0 0 1.5 3.6v8.8c0 1.16.94 2.1 2.1 2.1h8.8a2.1 2.1 0 0 0 2.1-2.1V3.6a2.1 2.1 0 0 0-2.1-2.1zM4 6.4h1.8v5.6H4zm.9-2.9a1.04 1.04 0 1 1 0 2.08 1.04 1.04 0 0 1 0-2.08zM7.1 6.4h1.72v.77c.24-.45.83-.92 1.7-.92 1.82 0 2.16 1.2 2.16 2.75V12h-1.8V9.3c0-.65-.01-1.48-.9-1.48-.9 0-1.04.7-1.04 1.43V12H7.1z"/></symbol><symbol id="ar-down" viewBox="0 0 16 16"><path d="M8 2.5v11M4 9.5l4 4 4-4"/></symbol></svg>
 
 <header class="nav" id="nav">
   <div class="wrap">
@@ -348,10 +352,10 @@ mark.todo { background: #F7E27A; color: #14181B; padding: 0 4px; border-radius: 
       <li><a href="./#mandate">What we finance</a></li>
       <li><a href="./#terms">Financing</a></li>
       <li><a href="./#team">Team</a></li>
-      <li><a href="./#insights">Insights</a></li>
     </ul>
     <div class="nav-r">
       <div class="lang" role="group" aria-label="Language / Język"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="pl" aria-pressed="false">PL</button></div>
+      <a class="nav-li" href="https://www.linkedin.com/company/145195961/" target="_blank" rel="noopener" aria-label="Westbridge Finance on LinkedIn"><svg aria-hidden="true"><use href="#li"/></svg></a>
       <a class="btn btn-dark nav-cta" href="./#contact" aria-label="Discuss a transaction"><span class="lbl">Discuss a transaction</span><svg class="ar" aria-hidden="true"><use href="#ar"/></svg><svg class="ar nav-mail" aria-hidden="true"><use href="#mail"/></svg></a>
       <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mnav"><span></span><span></span></button>
     </div>
@@ -428,10 +432,10 @@ mark.todo { background: #F7E27A; color: #14181B; padding: 0 4px; border-radius: 
   var PL = {
     "Westbridge Finance home": "Westbridge Finance - strona główna",
     "Who we are": "Kim jesteśmy",
+    "Westbridge Finance on LinkedIn": "Westbridge Finance na LinkedIn",
     "Financing": "Finansowanie",
     "Team": "Zespół",
     "What we finance": "Co finansujemy",
-    "Insights": "Analizy",
     "Discuss a transaction": "Omów transakcję",
     "Last updated: 30 November 2026": "Ostatnia aktualizacja: 30 listopada 2026 r.",
     "Privacy": "Polityka",
