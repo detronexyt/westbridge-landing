@@ -1,9 +1,9 @@
 /* Cookie consent banner (vanilla-cookieconsent 3.1), same setup as mazdom.pl and istnestudio.pl.
    Consent Mode v2: everything "denied" by default, a saved decision is replayed at once.
    Bump REV when the list of services changes so the banner shows again.
-   GTM_ID stays empty until analytics is installed; nothing is loaded before that. */
+   Google Tag Manager loads only after consent to analytics or marketing (or a saved decision that includes one). */
 (function () {
-  var REV = 1, COOKIE = "cc_cookie", GTM_ID = "";
+  var REV = 1, COOKIE = "cc_cookie", GTM_ID = "GTM-P6LQPH5R", gtmLoaded = false;
   var base = document.currentScript.src.replace(/assets\/consent\.js.*$/, "");
   var POLICY = base + "polityka-prywatnosci.html";
   // the policy page stays readable before a decision, everywhere else the banner blocks the page
@@ -17,6 +17,7 @@
     try { document.dispatchEvent(new CustomEvent("wbf:consent", { detail: cats })); } catch (e) {}
     var a = cats.indexOf("analytics") > -1 ? "granted" : "denied", k = cats.indexOf("marketing") > -1 ? "granted" : "denied";
     gtag("consent", "update", { analytics_storage: a, ad_storage: k, ad_user_data: k, ad_personalization: k });
+    loadGtm(cats);
     return k;
   }
   function apply(cats) {
@@ -28,12 +29,14 @@
     var m = document.cookie.match(new RegExp("(?:^|; )" + COOKIE + "=([^;]*)"));
     if (m) { var c = JSON.parse(decodeURIComponent(m[1])); if (c && c.revision === REV && c.categories) update(c.categories); }
   } catch (e) {}
-  if (GTM_ID) {
+  function loadGtm(cats) {
+    if (!GTM_ID || gtmLoaded || !(cats.indexOf("analytics") > -1 || cats.indexOf("marketing") > -1)) return;
+    gtmLoaded = true;
     gtag("js", new Date());
     dataLayer.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
-    var loadGtm = function () { var g = document.createElement("script"); g.async = true; g.src = "https://www.googletagmanager.com/gtm.js?id=" + GTM_ID; document.head.appendChild(g); };
-    if (document.readyState === "complete") loadGtm(); else addEventListener("load", function () { setTimeout(loadGtm, 1200); });
+    var g = document.createElement("script"); g.async = true; g.src = "https://www.googletagmanager.com/gtm.js?id=" + GTM_ID; document.head.appendChild(g);
   }
+
 
   var css = document.createElement("link"); css.rel = "stylesheet"; css.href = base + "assets/vendor/cookieconsent.css"; document.head.appendChild(css);
   var st = document.createElement("style");
@@ -77,7 +80,7 @@
           preferencesModal: { title: "Privacy settings", acceptAllBtn: "Accept all", acceptNecessaryBtn: "Reject optional", savePreferencesBtn: "Save my choice", closeIconLabel: "Close", sections: [
             { description: 'Choose which categories of cookies you agree to. Details are in our <a href="' + POLICY + '">privacy policy</a>.' },
             { title: "Necessary", description: "Required for the site to work, for example to remember your cookie decision. They cannot be switched off.", linkedCategory: "necessary" },
-            { title: "Analytics", description: "Help us understand how the site is used so we can improve it (Google Analytics 4, Microsoft Clarity).", linkedCategory: "analytics", cookieTable: tbl(hEn, [{ name: "_ga, _ga_*", service: "Google Analytics", exp: "2 years" }, { name: "_clck, _clsk, CLID", service: "Microsoft Clarity", exp: "up to 1 year" }]) },
+            { title: "Analytics", description: "Help us understand how the site is used so we can improve it (Google Tag Manager, Google Analytics 4, Microsoft Clarity).", linkedCategory: "analytics", cookieTable: tbl(hEn, [{ name: "_ga, _ga_*", service: "Google Analytics", exp: "2 years" }, { name: "_clck, _clsk, CLID", service: "Microsoft Clarity", exp: "up to 1 year" }]) },
             { title: "Marketing", description: "Let us measure the effectiveness of campaigns on Google Ads, LinkedIn and Meta.", linkedCategory: "marketing", cookieTable: tbl(hEn, [{ name: "_gcl_au", service: "Google Ads", exp: "90 days" }, { name: "li_*", service: "LinkedIn Insight Tag", exp: "up to 6 months" }, { name: "_fbp, _fbc", service: "Meta Pixel", exp: "90 days" }]) }
           ] }
         },
@@ -86,7 +89,7 @@
           preferencesModal: { title: "Ustawienia prywatności", acceptAllBtn: "Akceptuj wszystkie", acceptNecessaryBtn: "Odrzuć opcjonalne", savePreferencesBtn: "Zapisz wybór", closeIconLabel: "Zamknij", sections: [
             { description: 'Wybierz, na które kategorie plików cookies się zgadzasz. Szczegóły znajdziesz w <a href="' + POLICY + '">polityce prywatności</a>.' },
             { title: "Niezbędne", description: "Konieczne do działania strony, np. zapamiętanie Twojej decyzji o cookies. Nie można ich wyłączyć.", linkedCategory: "necessary" },
-            { title: "Analityczne", description: "Pomagają zrozumieć, jak korzystasz ze strony, żeby można ją było ulepszać (Google Analytics 4, Microsoft Clarity).", linkedCategory: "analytics", cookieTable: tbl(hPl, [{ name: "_ga, _ga_*", service: "Google Analytics", exp: "2 lata" }, { name: "_clck, _clsk, CLID", service: "Microsoft Clarity", exp: "do 1 roku" }]) },
+            { title: "Analityczne", description: "Pomagają zrozumieć, jak korzystasz ze strony, żeby można ją było ulepszać (Google Tag Manager, Google Analytics 4, Microsoft Clarity).", linkedCategory: "analytics", cookieTable: tbl(hPl, [{ name: "_ga, _ga_*", service: "Google Analytics", exp: "2 lata" }, { name: "_clck, _clsk, CLID", service: "Microsoft Clarity", exp: "do 1 roku" }]) },
             { title: "Marketingowe", description: "Pozwalają mierzyć skuteczność kampanii w Google Ads, LinkedIn i Meta.", linkedCategory: "marketing", cookieTable: tbl(hPl, [{ name: "_gcl_au", service: "Google Ads", exp: "90 dni" }, { name: "li_*", service: "LinkedIn Insight Tag", exp: "do 6 miesięcy" }, { name: "_fbp, _fbc", service: "Meta Pixel", exp: "90 dni" }]) }
           ] }
         }
